@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comparez les meilleurs brokers pour optimiser vos investissements avec notre plateforme n°1.">
+    <title>PFB - Le Comparateur Expert de Brokers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-dark: #1e3a8a;
+            --secondary: #0ea5e9;
+            --accent: #f59e0b;
+            --accent-light: #fcd34d;
+            --dark: #1e293b;
+            --darker: #0f172a;
+            --light: #f8fafc;
+            --success: #10b981;
+            --danger: #ef4444;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --card-bg: #ffffff;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #f1f5f9, #e2e8f0);
+            color: var(--dark);
+            line-height: 1.6;
+            font-family: 'Source Sans Pro', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--darker);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Premium */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 86, 219, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: var(--darker);
+            border: none;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+        }
+        
+        /* Hero Section Premium */
+        .hero {
+            padding: 100px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(26, 86, 219, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(252, 211, 77, 0.1) 100%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-visual {
+            flex: 1;
+            position: relative;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary-dark), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 90%;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+        
+        .dashboard-preview {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .dashboard-preview:hover {
+            transform: perspective(1000px) rotateY(0);
+        }
+        
+        .dashboard-header {
+            background: var(--primary);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .dashboard-dots {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .dashboard-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .dashboard-dots span:nth-child(1) {
+            background: var(--danger);
+        }
+        
+        .dashboard-dots span:nth-child(2) {
+            background: var(--accent);
+        }
+        
+        .dashboard-dots span:nth-child(3) {
+            background: var(--success);
+        }
+        
+        .dashboard-content {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .dashboard-chart {
+            grid-column: 1 / -1;
+            height: 150px;
+            background: linear-gradient(90deg, #eff6ff, #dbeafe);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .dashboard-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .dashboard-card h4 {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .dashboard-card p {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        /* Features Premium */
+        .features {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent), var(--accent-light));
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 32px;
+            box-shadow: 0 10px 20px rgba(26, 86, 219, 0.2);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+        
+        .feature-card p {
+            color: var(--gray);
+        }
+        
+        /* Comparison Tool Premium */
+        .comparison {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
+        }
+        
+        .comparison-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .comparison-header h2 {
+            font-size: 2.5rem;
+        }
+        
+        .view-options {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .view-option {
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .view-option.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .filters {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+        
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid var(--gray-light);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+        }
+        
+        .filter-group select:focus, .filter-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+        }
+        
+        .brokers-table {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 25px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        tr:hover {
+            background: #f8fafc;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .broker-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .broker-logo {
+            width: 140px;
+            height: 40px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: white;
+            padding: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .broker-name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .tag-primary {
+            background: rgba(26, 86, 219, 0.1);
+            color: var(--primary);
+        }
+        
+        .tag-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .compare-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .compare-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 86, 219, 0.3);
+        }
+        
+        /* Testimonials Premium */
+        .testimonials {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+        
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+            opacity: 0.05;
+            z-index: -1;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 80px;
+            color: var(--gray-light);
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .testimonial-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 4px solid var(--gray-light);
+        }
+        
+        .testimonial-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .testimonial-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .testimonial-role {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .testimonial-text {
+            color: var(--dark);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-rating {
+            color: var(--accent);
+            font-size: 1rem;
+        }
+        
+        /* Newsletter Premium */
+        .newsletter {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+        }
+        
+        .newsletter-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .newsletter p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+        
+        .newsletter-form button {
+            background: var(--accent);
+            color: var(--darker);
+            border: none;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .newsletter-form button:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Footer Premium */
+        footer {
+            background: var(--darker);
+            color: white;
+            padding: 80px 0 30px;
+            position: relative;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+            color: white;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        
+        .footer-column p {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text, .hero-visual {
+                flex: none;
+                width: 100%;
+            }
+            
+            .hero p {
+                max-width: 100%;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .dashboard-preview {
+                transform: none;
+                margin-top: 50px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .auth-buttons {
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stats {
+                gap: 20px;
+            }
+            
+            .stat-value {
+                font-size: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .filter-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .comparison-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animated {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Header Premium -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    PFB Comparateur
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="comparateur.html">Brokers</a></li>
+                        <li><a href="comparateur.html">Comparateur</a></li>
+                        <li><a href="#">Analyses</a></li>
+                        <li><a href="marchés.html>"><i class="fas fa-chevron-right"></i>Marchés</a></li>
+                        <li><a href="#">Guides</a></li>
+                        <li><a href="#">Tarifs</a></li>
+                    </ul>
+                </nav>
+               
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Premium -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text animated">
+                    <div class="hero-badge">
+                        <i class="fas fa-rocket"></i>
+                        <span>Plateforme n°1 de comparaison de brokers</span>
+                    </div>
+                    <h1>Comparez les brokers pour <span>optimiser vos investissements</span></h1>
+                    <p>Notre technologie exclusive analyse des centaines de brokers pour vous trouver la solution parfaitement adaptée à votre stratégie d'investissement.</p>
+                    <div class="hero-stats">
+                        <div class="stat-item animated delay-1">
+                            <span class="stat-value">250+</span>
+                            <span class="stat-label">Brokers analysés</span>
+                        </div>
+                        <div class="stat-item animated delay-2">
+                            <span class="stat-value">50+</span>
+                            <span class="stat-label">Critères d'évaluation</span>
+                        </div>
+                        <div class="stat-item animated delay-3">
+                            <span class="stat-value">30k+</span>
+                            <span class="stat-label">Investisseurs satisfaits</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual animated delay-2">
+                    <div class="dashboard-preview">
+                        <div class="dashboard-header">
+                            <div class="dashboard-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="dashboard-content">
+                            <canvas id="brokerChart" style="max-height: 150px;"></canvas>
+                            <div class="dashboard-card">
+                                <h4>Meilleur broker</h4>
+                                <p>Broker Pro</p>
+                            </div>
+                            <div class="dashboard-card">
+                                <h4>Frais moyens</h4>
+                                <p>0.07%</p>
+                            </div>
+                            <div class="dashboard-card">
+                                <h4>Note moyenne</h4>
+                                <p>4.6/5</p>
+                            </div>
+                            <div class="dashboard-card">
+                                <h4>Utilisateurs</h4>
+                                <p>12,458</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Premium -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title animated">
+                <h2>Pourquoi nous choisir ?</h2>
+                <p>Découvrez les avantages exclusifs de notre plateforme de comparaison</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card animated">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Analyses détaillées</h3>
+                    <p>Accédez à des analyses approfondies de chaque broker avec plus de 50 critères d'évaluation différents.</p>
+                </div>
+                <div class="feature-card animated delay-1">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Données temps réel</h3>
+                    <p>Bénéficiez de données de marché en temps réel et de comparaisons actualisées en continu.</p>
+                </div>
+                <div class="feature-card animated delay-2">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Avis vérifiés</h3>
+                    <p>Consultez des milliers d'avis certifiés de traders pour prendre des décisions éclairées.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Tool Premium -->
+    <section class="comparison">
+        <div class="container">
+            <div class="comparison-header animated">
+                <h2>Comparez les brokers</h2>
+                <div class="view-options">
+                    <div class="view-option active">Tableau</div>
+                    <div class="view-option">Liste</div>
+                    <div class="view-option">Détails</div>
+                </div>
+            </div>
+            
+            <div class="filters animated">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Type de broker</label>
+                        <select name="type">
+                            <option>Tous les types</option>
+                            <option>Actions</option>
+                            <option>Forex</option>
+                            <option>Cryptomonnaies</option>
+                            <option>Options</option>
+                            <option>CFD</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Plateforme</label>
+                        <select name="platform">
+                            <option>Toutes les plateformes</option>
+                            <option>MetaTrader 4</option>
+                            <option>MetaTrader 5</option>
+                            <option>ProRealTime</option>
+                            <option>Propriétaire</option>
+                            <option>WebTrader</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Note minimale</label>
+                        <input type="range" name="rating" min="0" max="5" value="3" step="0.5">
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Commission max</label>
+                        <input type="range" name="commission" min="0" max="50" value="10">
+                    </div>
+                    <div class="filter-group">
+                        <label>Produits offerts</label>
+                        <select name="products">
+                            <option>Tous les produits</option>
+                            <option>Actions internationales</option>
+                            <option>ETF</option>
+                            <option>Forex majors</option>
+                            <option>Cryptos majeures</option>
+                            <option>Indices</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Régulation</label>
+                        <select name="regulation">
+                            <option>Toutes les régulations</option>
+                            <option>AMF</option>
+                            <option>FCA</option>
+                            <option>ASIC</option>
+                            <option>SEC</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="brokers-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Broker</th>
+                            <th>Note</th>
+                            <th>Frais</th>
+                            <th>Type</th>
+                            <th>Plateforme</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Premium -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title animated">
+                <h2>Ce que nos utilisateurs disent</h2>
+                <p>Les témoignages de nos utilisateurs satisfaits parlent d'eux-mêmes.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card animated">
+                    <div class="testimonial-header">
+                        <img src="https://via.placeholder.com/70" alt="User" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <span class="testimonial-name">Jean Dupont</span>
+                            <span class="testimonial-role">Trader indépendant</span>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">Cette plateforme m'a permis de trouver le broker parfait pour mes besoins en quelques minutes. Les filtres sont incroyablement précis !</p>
+                    <div class="testimonial-rating"><i class="fas fa-star"></i> 4.8/5</div>
+                </div>
+                <div class="testimonial-card animated delay-1">
+                    <div class="testimonial-header">
+                        <img src="https://via.placeholder.com/70" alt="User" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <span class="testimonial-name">Marie Lefèvre</span>
+                            <span class="testimonial-role">Investisseur débutant</span>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">Interface claire et intuitive, avec des analyses détaillées qui m'ont aidé à comprendre le marché.</p>
+                    <div class="testimonial-rating"><i class="fas fa-star"></i> 4.5/5</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Premium -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content animated">
+                <h2>Restez informé des meilleures opportunités</h2>
+                <p>Inscrivez-vous à notre newsletter pour recevoir des analyses exclusives et des mises à jour sur les brokers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Entrez votre adresse e-mail" required>
+                    <button type="submit"><i class="fas fa-envelope"></i> S'inscrire</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Premium -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>À propos</h3>
+                    <p>PFB Comparateur est la plateforme leader pour comparer les brokers en ligne et optimiser vos investissements.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Liens utiles</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Brokers</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Comparateur</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Guides</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-envelope"></i> support@pfbcomparateur.com</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +33 1 23 45 67 89</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Paris, France</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PFB Comparateur. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Données mockées des brokers
+        const brokers = [
+            {
+                name: 'VANTAGE',
+                logo: 'Vantage.jpg',
+                rating: 4.6,
+                fees: 0.07,
+                type: 'Actions',
+                platform: 'MetaTrader 5',
+                products: 'Actions internationales',
+                regulation: 'AMF'
+            },
+            {
+                name: 'VTMARKER',
+                logo: 'https://via.placeholder.com/140x40',
+                rating: 4.2,
+                fees: 0.1,
+                type: 'Forex',
+                platform: 'WebTrader',
+                products: 'Forex majors',
+                regulation: 'FCA'
+            },
+            {
+                name: 'CryptoElite',
+                logo: 'https://via.placeholder.com/140x40',
+                rating: 4.8,
+                fees: 0.05,
+                type: 'Cryptomonnaies',
+                platform: 'Propriétaire',
+                products: 'Cryptos majeures',
+                regulation: 'ASIC'
+            }
+        ];
+
+        // Fonction pour afficher les brokers dans le tableau
+        function renderBrokers(filteredBrokers) {
+            const table = document.querySelector('.brokers-table tbody');
+            table.innerHTML = '';
+            filteredBrokers.forEach(broker => {
+                table.innerHTML += `
+                    <tr>
+                        <td>
+                            <div class="broker-info">
+                                <img src="${broker.logo}" alt="${broker.name}" class="broker-logo">
+                                <span class="broker-name">${broker.name}</span>
+                            </div>
+                        </td>
+                        <td><div class="rating">${broker.rating}/5 <i class="fas fa-star"></i></div></td>
+                        <td>${broker.fees}%</td>
+                        <td><span class="tag tag-primary">${broker.type}</span></td>
+                        <td><span class="tag tag-success">${broker.platform}</span></td>
+                        <td><button class="compare-btn"><i class="fas fa-eye"></i> Comparer</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Gestion des options de vue
+        const viewOptions = document.querySelectorAll('.view-option');
+        viewOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                viewOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                const viewType = option.textContent.toLowerCase();
+                console.log(`Affichage changé en : ${viewType}`);
+                // TODO: Implémenter la logique pour changer entre tableau, liste, détails
+            });
+        });
+
+        // Gestion des filtres
+        const filters = document.querySelectorAll('.filter-group select, .filter-group input');
+        filters.forEach(filter => {
+            filter.addEventListener('change', () => {
+                const filterData = {
+                    type: document.querySelector('select[name="type"]').value,
+                    platform: document.querySelector('select[name="platform"]').value,
+                    minRating: parseFloat(document.querySelector('input[name="rating"]').value),
+                    maxCommission: parseFloat(document.querySelector('input[name="commission"]').value),
+                    products: document.querySelector('select[name="products"]').value,
+                    regulation: document.querySelector('select[name="regulation"]').value
+                };
+
+                const filteredBrokers = brokers.filter(broker => {
+                    return (
+                        (filterData.type === 'Tous les types' || broker.type === filterData.type) &&
+                        (filterData.platform === 'Toutes les plateformes' || broker.platform === filterData.platform) &&
+                        (broker.rating >= filterData.minRating) &&
+                        (broker.fees <= filterData.maxCommission / 100) &&
+                        (filterData.products === 'Tous les produits' || broker.products === filterData.products) &&
+                        (filterData.regulation === 'Toutes les régulations' || broker.regulation === filterData.regulation)
+                    );
+                });
+
+                renderBrokers(filteredBrokers);
+            });
+        });
+
+        
+
+        // Gestion du formulaire de newsletter
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = newsletterForm.querySelector('input').value;
+            if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert('Merci pour votre inscription !');
+                newsletterForm.reset();
+            } else {
+                alert('Veuillez entrer une adresse e-mail valide.');
+            }
+        });
+    </script>
+</body>
+</html>
